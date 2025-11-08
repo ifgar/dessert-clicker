@@ -180,6 +180,8 @@ private fun DessertClickerApp(
     desserts: List<Dessert>
 ) {
 
+    // Con rememberSaveable guardamos los valores para que estén disponibles
+    // si Android destruye y vuelve a crear la actividad.
     var revenue by rememberSaveable { mutableStateOf(0) }
     var dessertsSold by rememberSaveable { mutableStateOf(0) }
 
