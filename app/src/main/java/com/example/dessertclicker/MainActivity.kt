@@ -45,7 +45,7 @@ class MainActivity : ComponentActivity() {
                         .fillMaxSize()
                         .statusBarsPadding(),
                 ) {
-                    GameScreen(desserts = Datasource.dessertList)
+                    GameScreen()
                 }
             }
         }

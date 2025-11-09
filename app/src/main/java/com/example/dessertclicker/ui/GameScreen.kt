@@ -1,9 +1,5 @@
 package com.example.dessertclicker.ui
 
-import android.content.ActivityNotFoundException
-import android.content.Context
-import android.content.Intent
-import android.widget.Toast
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -31,9 +27,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
@@ -44,25 +37,25 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.core.content.ContextCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.dessertclicker.R
-import com.example.dessertclicker.model.Dessert
 import com.example.dessertclicker.ui.theme.DessertClickerTheme
 
 
+/**
+ * Pantalla principal del juego Dessert Clicker.
+ *
+ * Observa el estado expuesto por [GameViewModel] mediante [collectAsState]
+ * y lo pasa a los composables hijos. No gestiona estado propio, toda la lógica
+ * se delega al ViewModel.
+ *
+ * @param gameViewModel ViewModel que contiene el estado y la lógica del juego.
+ */
 @Composable
 fun GameScreen(
-    desserts: List<Dessert>,
     gameViewModel: GameViewModel = viewModel()
 ) {
-
     val gameUiState by gameViewModel.uiState.collectAsState()
-
-    // Con rememberSaveable guardamos los valores para que estén disponibles
-    // si Android destruye y vuelve a crear la actividad.
-
-
 
     Scaffold(
         topBar = {
@@ -96,6 +89,12 @@ fun GameScreen(
     }
 }
 
+/**
+ * Barra superior de la aplicación con el título y el botón de compartir.
+ *
+ * @param onShareButtonClicked Acción que se ejecuta al pulsar el botón de compartir.
+ * @param modifier Modificador opcional para personalizar el layout.
+ */
 @Composable
 private fun DessertClickerAppBar(
     onShareButtonClicked: () -> Unit,
@@ -125,6 +124,17 @@ private fun DessertClickerAppBar(
     }
 }
 
+/**
+ * Contenido principal de la pantalla del juego.
+ *
+ * Muestra la imagen de fondo, el postre actual y la información de transacciones.
+ *
+ * @param revenue Ingresos acumulados.
+ * @param dessertsSold Número de postres vendidos.
+ * @param dessertImageId Recurso drawable del postre actual.
+ * @param onDessertClicked Acción que se ejecuta al pulsar sobre el postre.
+ * @param modifier Modificador opcional para personalizar el layout.
+ */
 @Composable
 fun DessertClickerScreen(
     revenue: Int,
@@ -165,6 +175,15 @@ fun DessertClickerScreen(
     }
 }
 
+/**
+ * Sección que muestra la información de transacciones:
+ * - Postres vendidos.
+ * - Ingresos acumulados.
+ *
+ * @param revenue Ingresos acumulados.
+ * @param dessertsSold Número de postres vendidos.
+ * @param modifier Modificador opcional para personalizar el layout.
+ */
 @Composable
 private fun TransactionInfo(
     revenue: Int,
@@ -187,6 +206,12 @@ private fun TransactionInfo(
     }
 }
 
+/**
+ * Componente que muestra los ingresos acumulados.
+ *
+ * @param revenue Ingresos acumulados.
+ * @param modifier Modificador opcional para personalizar el layout.
+ */
 @Composable
 private fun RevenueInfo(revenue: Int, modifier: Modifier = Modifier) {
     Row(
@@ -207,6 +232,12 @@ private fun RevenueInfo(revenue: Int, modifier: Modifier = Modifier) {
     }
 }
 
+/**
+ * Componente que muestra el número de postres vendidos.
+ *
+ * @param dessertsSold Número de postres vendidos.
+ * @param modifier Modificador opcional para personalizar el layout.
+ */
 @Composable
 private fun DessertsSoldInfo(dessertsSold: Int, modifier: Modifier = Modifier) {
     Row(
@@ -230,6 +261,6 @@ private fun DessertsSoldInfo(dessertsSold: Int, modifier: Modifier = Modifier) {
 @Composable
 fun MyDessertClickerAppPreview() {
     DessertClickerTheme {
-        GameScreen(listOf(Dessert(R.drawable.cupcake, 5, 0)))
+        GameScreen()
     }
 }

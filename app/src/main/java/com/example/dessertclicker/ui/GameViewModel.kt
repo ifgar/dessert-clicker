@@ -20,16 +20,31 @@ class GameViewModel : ViewModel() {
     val uiState: StateFlow<GameUiState> = _uiState.asStateFlow()
 
 
-    fun getCurrentDessertPrice(): Int {
+    /**
+     * Devuelve el precio del postre actual.
+     * Esta función es privada porque el precio se usa internamente
+     * para calcular los ingresos al hacer clic.
+     */
+    private fun getCurrentDessertPrice(): Int {
         val currentIndex = _uiState.value.currentDessertIndex
         return Datasource.dessertList[currentIndex].price
     }
 
+    /**
+     * Devuelve el recurso de imagen del postre actual.
+     * Puede usarse directamente en la UI para mostrar la imagen.
+     */
     fun getCurrentDessertImageId(): Int {
         val currentIndex = _uiState.value.currentDessertIndex
         return Datasource.dessertList[currentIndex].imageId
     }
 
+    /**
+     * Lógica que se ejecuta cuando el usuario hace clic en un postre:
+     * - Incrementa ingresos y postres vendidos.
+     * - Determina el siguiente postre a mostrar.
+     * - Actualiza el estado de la UI.
+     */
     fun onDessertClicked() {
         //Update revenue
         val newRevenue = _uiState.value.revenue + getCurrentDessertPrice()
@@ -45,7 +60,13 @@ class GameViewModel : ViewModel() {
         }
     }
 
-    fun determineDessertToShow(): Dessert {
+    /**
+     * Determina qué postre debe mostrarse según el número de postres vendidos.
+     * La lista de postres está ordenada por [Dessert.startProductionAmount].
+     *
+     * @return El [Dessert] que corresponde al estado actual.
+     */
+    private fun determineDessertToShow(): Dessert {
         var dessertToShow = Datasource.dessertList.first()
         val dessertsSold = _uiState.value.dessertsSold
         val desserts = Datasource.dessertList
@@ -65,6 +86,13 @@ class GameViewModel : ViewModel() {
         return dessertToShow
     }
 
+    /**
+     * Crea y lanza un intent para compartir la información de postres vendidos
+     * y los ingresos acumulados. Si no hay apps disponibles para compartir,
+     * muestra un Toast de error.
+     *
+     * @param intentContext Contexto necesario para lanzar el intent.
+     */
     fun shareSoldDessertsInformation(intentContext: Context) {
         val dessertsSold = _uiState.value.dessertsSold
         val revenue = _uiState.value.revenue
