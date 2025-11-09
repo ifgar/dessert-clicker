@@ -29,6 +29,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -44,6 +45,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.dessertclicker.R
 import com.example.dessertclicker.model.Dessert
 import com.example.dessertclicker.ui.theme.DessertClickerTheme
@@ -51,8 +53,11 @@ import com.example.dessertclicker.ui.theme.DessertClickerTheme
 
 @Composable
 fun GameScreen(
-    desserts: List<Dessert>
+    desserts: List<Dessert>,
+    gameViewModel: GameViewModel = viewModel()
 ) {
+
+    val gameUiState by gameViewModel.uiState.collectAsState()
 
     // Con rememberSaveable guardamos los valores para que estén disponibles
     // si Android destruye y vuelve a crear la actividad.
