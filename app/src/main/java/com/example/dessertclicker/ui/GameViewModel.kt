@@ -1,11 +1,17 @@
 package com.example.dessertclicker.ui
 
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
 import android.provider.ContactsContract
+import android.widget.Toast
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModel
+import com.example.dessertclicker.R
 import com.example.dessertclicker.data.Datasource
 import com.example.dessertclicker.model.Dessert
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -45,7 +51,31 @@ class GameViewModel : ViewModel() {
                 break
             }
         }
-
         return dessertToShow
+    }
+
+    fun shareSoldDessertsInformation(intentContext: Context) {
+        val dessertsSold = _uiState.value.dessertsSold
+        val revenue = _uiState.value.revenue
+        val sendIntent = Intent().apply {
+            action = Intent.ACTION_SEND
+            putExtra(
+                Intent.EXTRA_TEXT,
+                intentContext.getString(R.string.share_text, dessertsSold, revenue)
+            )
+            type = "text/plain"
+        }
+
+        val shareIntent = Intent.createChooser(sendIntent, null)
+
+        try {
+            ContextCompat.startActivity(intentContext, shareIntent, null)
+        } catch (e: ActivityNotFoundException) {
+            Toast.makeText(
+                intentContext,
+                intentContext.getString(R.string.sharing_not_available),
+                Toast.LENGTH_LONG
+            ).show()
+        }
     }
 }
