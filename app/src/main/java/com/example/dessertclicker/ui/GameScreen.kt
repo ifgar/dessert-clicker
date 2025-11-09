@@ -81,8 +81,8 @@ fun GameScreen(
                 onShareButtonClicked = {
                     shareSoldDessertsInformation(
                         intentContext = intentContext,
-                        dessertsSold = dessertsSold,
-                        revenue = revenue
+                        dessertsSold = gameUiState.dessertsSold,
+                        revenue = gameUiState.revenue
                     )
                 },
                 modifier = Modifier
@@ -98,9 +98,9 @@ fun GameScreen(
         }
     ) { contentPadding ->
         DessertClickerScreen(
-            revenue = revenue,
-            dessertsSold = dessertsSold,
-            dessertImageId = currentDessertImageId,
+            revenue = gameUiState.revenue,
+            dessertsSold = gameUiState.dessertsSold,
+            dessertImageId = gameViewModel.getCurrentDessertImageId(),
             onDessertClicked = {
 
                 // Update the revenue
@@ -108,7 +108,7 @@ fun GameScreen(
                 dessertsSold++
 
                 // Show the next dessert
-                val dessertToShow = determineDessertToShow(desserts, dessertsSold)
+                val dessertToShow = gameViewModel.determineDessertToShow()
                 currentDessertImageId = dessertToShow.imageId
                 currentDessertPrice = dessertToShow.price
             },
@@ -247,28 +247,6 @@ private fun DessertsSoldInfo(dessertsSold: Int, modifier: Modifier = Modifier) {
     }
 }
 
-/**
- * Determine which dessert to show.
- */
-fun determineDessertToShow(
-    desserts: List<Dessert>,
-    dessertsSold: Int
-): Dessert {
-    var dessertToShow = desserts.first()
-    for (dessert in desserts) {
-        if (dessertsSold >= dessert.startProductionAmount) {
-            dessertToShow = dessert
-        } else {
-            // The list of desserts is sorted by startProductionAmount. As you sell more desserts,
-            // you'll start producing more expensive desserts as determined by startProductionAmount
-            // We know to break as soon as we see a dessert who's "startProductionAmount" is greater
-            // than the amount sold.
-            break
-        }
-    }
-
-    return dessertToShow
-}
 
 /**
  * Share desserts sold information using ACTION_SEND intent
