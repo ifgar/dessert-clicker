@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.provider.ContactsContract
 import android.widget.Toast
+import androidx.compose.runtime.currentRecomposeScope
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -35,6 +36,22 @@ class GameViewModel : ViewModel() {
         return Datasource.dessertList[currentIndex].imageId
     }
 
+    fun onDessertClicked() {
+        //Update revenue
+        val newRevenue = _uiState.value.revenue + getCurrentDessertPrice()
+        val dessertsSold = _uiState.value.dessertsSold +1
+
+        _uiState.update { currentState ->
+            currentState.copy(
+                revenue = newRevenue,
+                dessertsSold = dessertsSold
+            )
+        }
+
+        determineDessertToShow()
+
+    }
+
     fun determineDessertToShow(): Dessert {
         var dessertToShow = Datasource.dessertList.first()
         val dessertsSold = _uiState.value.dessertsSold
@@ -51,6 +68,13 @@ class GameViewModel : ViewModel() {
                 break
             }
         }
+
+        _uiState.update { currentState ->
+            currentState.copy(
+                currentDessertIndex = desserts.indexOf(dessertToShow)
+            )
+        }
+
         return dessertToShow
     }
 

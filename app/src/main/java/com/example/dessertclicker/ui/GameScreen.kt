@@ -89,15 +89,7 @@ fun GameScreen(
             dessertsSold = gameUiState.dessertsSold,
             dessertImageId = gameViewModel.getCurrentDessertImageId(),
             onDessertClicked = {
-
-                // Update the revenue
-                revenue += currentDessertPrice
-                dessertsSold++
-
-                // Show the next dessert
-                val dessertToShow = gameViewModel.determineDessertToShow()
-                currentDessertImageId = dessertToShow.imageId
-                currentDessertPrice = dessertToShow.price
+                gameViewModel.onDessertClicked()
             },
             modifier = Modifier.padding(contentPadding)
         )
