@@ -3,13 +3,7 @@ package com.example.dessertclicker.ui
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
-import android.provider.ContactsContract
 import android.widget.Toast
-import androidx.compose.runtime.currentRecomposeScope
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModel
 import com.example.dessertclicker.R
@@ -40,16 +34,15 @@ class GameViewModel : ViewModel() {
         //Update revenue
         val newRevenue = _uiState.value.revenue + getCurrentDessertPrice()
         val dessertsSold = _uiState.value.dessertsSold +1
+        val desserts = Datasource.dessertList
 
         _uiState.update { currentState ->
             currentState.copy(
                 revenue = newRevenue,
-                dessertsSold = dessertsSold
+                dessertsSold = dessertsSold,
+                currentDessertIndex = desserts.indexOf(determineDessertToShow())
             )
         }
-
-        determineDessertToShow()
-
     }
 
     fun determineDessertToShow(): Dessert {
@@ -67,12 +60,6 @@ class GameViewModel : ViewModel() {
                 // than the amount sold.
                 break
             }
-        }
-
-        _uiState.update { currentState ->
-            currentState.copy(
-                currentDessertIndex = desserts.indexOf(dessertToShow)
-            )
         }
 
         return dessertToShow
